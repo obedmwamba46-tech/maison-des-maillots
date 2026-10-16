@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison des Maillots – Clubs européens et sélections nationales</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<style>
+:root{--navy:#14263D;--navy2:#1F3A5C;--grey:#E8ECF0;--line:#CFD7E0;--mute:#566579;
+--head:"Oswald","Arial Narrow",Impact,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--navy);font:400 16px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
+a{color:inherit}
+:focus-visible{outline:2px solid #6FA3DE;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;min-height:64px}
+.brand{font:700 26px var(--head);text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+nav{display:flex;align-items:center;gap:6px;font-size:15px}
+nav a{text-decoration:none;color:#C9D3E0;padding:10px 12px;white-space:nowrap}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:4px;font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--navy2)}
+.btn.light{background:#fff;color:var(--navy);border-color:#fff}
+.btn.light:hover{background:var(--grey)}
+.btn.line{background:none;color:#fff;border-color:#8FA2BA}
+.btn.line:hover{background:var(--navy2)}
+nav .btn{min-height:40px;padding:0 16px;margin-left:6px}
+.hero{background:var(--navy);color:#fff;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,96px);line-height:1}
+.hero p{color:#C9D3E0;max-width:44ch;font-size:18px;margin:20px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{display:grid;place-items:center;justify-self:center;width:100%;max-width:380px;aspect-ratio:1;border:1px solid #34506F;border-radius:50%}
+.stage svg{width:64%}
+section{padding:60px 0}
+.alt{background:var(--grey)}
+.title{font-size:clamp(30px,4.5vw,44px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 18px;text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:border-color .2s}
+.tile:hover{border-color:var(--navy)}
+.tile h3{font-size:22px}
+.tile span{color:var(--mute);font-size:14px}
+.tile.nat{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.nat span{color:#C9D3E0}
+.tabs{display:flex;border-bottom:2px solid var(--navy);margin-bottom:24px}
+.tab{flex:1;max-width:280px;min-height:48px;background:#fff;color:var(--navy);border:0;font:600 18px var(--head);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--navy);color:#fff}
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.frow{display:flex;align-items:center;gap:14px}
+.frow>span{flex:none;width:92px;font-size:13px;color:var(--mute)}
+.row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.chip{flex:none;min-height:40px;padding:0 16px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:4px;font:500 14px var(--body);cursor:pointer;transition:border-color .2s}
+.chip:hover{border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.ph{background:var(--grey);aspect-ratio:1;display:grid;place-items:center}
+.ph svg{width:70%}
+.cb{padding:16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cb h3{font-size:20px}
+.meta{margin:0;color:var(--mute);font-size:14px}
+.price{font:600 18px var(--body);margin-top:8px}
+.sz{margin:2px 0 12px;font-size:12px;color:var(--mute)}
+.buy{display:flex;gap:8px;margin-top:auto}
+.buy select{height:44px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:4px;padding:0 8px;font:500 14px var(--body)}
+.buy .btn{flex:1;padding:0 10px}
+.empty{grid-column:1/-1;background:var(--grey);border-radius:6px;padding:40px 20px;text-align:center}
+.empty p{margin:0 0 16px;color:var(--mute)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
+.info h3{font-size:24px;margin-bottom:14px}
+.info dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 20px;max-width:340px}
+.info dt{color:var(--mute)}.info dd{margin:0;text-align:right}
+.info p{margin:0 0 18px;color:var(--mute);max-width:40ch}
+footer{background:var(--navy);color:#C9D3E0;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+footer b{font:700 20px var(--head);text-transform:uppercase;color:#fff;letter-spacing:.04em}
+@media (max-width:800px){
+header .wrap{padding-top:8px}
+nav{order:3;width:100%;overflow-x:auto;padding-bottom:6px;margin:0 -8px}
+nav .btn{display:none}
+.hero{padding:36px 0}.hero .wrap{grid-template-columns:1fr}.stage{max-width:260px;order:-1}
+section{padding:44px 0}.frow{flex-direction:column;align-items:stretch;gap:4px}.frow>span{width:auto}
+.tab{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#top" id="brand">Maison des Maillots</a>
+<nav aria-label="Navigation principale">
+<a href="#boutique" data-go="clubs">Clubs européens</a><a href="#boutique" data-go="nat">Sélections nationales</a><a href="#nouveautes">Nouveautés</a><a href="#infos">Infos</a>
+<a class="btn light" data-wa href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--navy)">WhatsApp</a>
+</nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Portez vos couleurs</h1>
+<p>Les maillots des grands championnats européens et des sélections nationales. Choisissez votre taille et commandez sur WhatsApp.</p>
+<div class="cta"><a class="btn light" href="#boutique">Découvrir les maillots</a><a class="btn line" href="#boutique" data-go="nat">Sélections nationales</a></div>
+</div>
+<div class="stage" id="heroShirt" aria-hidden="true"></div>
+</div></div>
+
+<section class="alt"><div class="wrap">
+<h2 class="title">Collections populaires</h2><p class="sub">Choisissez un championnat ou une sélection nationale.</p>
+<div class="tiles" id="tiles"></div>
+</div></section>
+
+<section id="nouveautes"><div class="wrap">
+<h2 class="title">Nouveautés</h2><p class="sub">Maillots domicile de la saison 2026/27.</p>
+<div class="grid" id="news"></div>
+</div></section>
+
+<section id="boutique" class="alt"><div class="wrap">
+<h2 class="title">La boutique</h2><p class="sub" id="bsub"></p>
+<div class="tabs" id="tabs" role="group" aria-label="Catégorie"></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section id="infos"><div class="wrap info">
+<div><h3>Horaires</h3><dl id="hours"></dl></div>
+<div><h3>Où nous trouver</h3><p id="address"></p><a class="btn" data-wa href="#" target="_blank" rel="noopener">Écrire sur WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b id="fbrand"></b><br>Les commandes se font sur WhatsApp.</div><div id="foot"></div></div></footer>
+
+<script>
+/* À MODIFIER : vos informations */
+const CONFIG={
+  name:"Maison des Maillots",
+  whatsapp:"0000000000",             /* numéro avec indicatif pays, sans + ni espaces */
+  currency:"€",
+  prices:{home:89,away:89,third:89}, /* prix d'exemple */
+  hours:[["Lundi à vendredi","10h – 19h"],["Samedi","10h – 20h"],["Dimanche","Fermé"]],
+  address:"Adresse de la boutique à renseigner.",
+  sizes:["S","M","L","XL","XXL"]
+};
+const SEASONS=["2026/27","2025/26","2024/25"];
+const KITS={home:"Domicile",away:"Extérieur",third:"Troisième"};
+/* CLUBS — club : [nom, couleur principale, couleur secondaire] */
+const CLUBS={
+"Premier League":[["Arsenal","#D8232A","#FFFFFF"],["Chelsea","#1B3FA8","#FFFFFF"],["Liverpool","#C8102E","#FFFFFF"],["Manchester City","#6CABDD","#FFFFFF"],["Manchester United","#DA291C","#1A1A1A"]],
+"La Liga":[["Real Madrid","#FFFFFF","#CBA969"],["FC Barcelone","#A50044","#004D98"],["Atlético de Madrid","#CB3524","#FFFFFF"],["FC Séville","#FFFFFF","#D4001F"]],
+"Serie A":[["Inter Milan","#0A3C8C","#1A1A1A"],["AC Milan","#C8102E","#1A1A1A"],["Juventus","#EDEDED","#1A1A1A"],["Naples","#12A0D7","#FFFFFF"]],
+"Bundesliga":[["Bayern Munich","#DC052D","#FFFFFF"],["Borussia Dortmund","#FDE100","#1A1A1A"],["Leverkusen","#E32221","#1A1A1A"],["RB Leipzig","#FFFFFF","#DD0741"]],
+"Ligue 1":[["Paris Saint-Germain","#0A1F4D","#DA291C"],["Marseille","#FFFFFF","#2FAEE0"],["Lyon","#FFFFFF","#1C3C8C"],["Monaco","#E3262E","#FFFFFF"]]
+};
+/* SÉLECTIONS NATIONALES — pays proposés (ajoutez-en librement) */
+const COUNTRIES=["République démocratique du Congo","France","Brésil","Argentine","Portugal","Maroc","Sénégal","Côte d'Ivoire","Cameroun","Nigeria","Angleterre","Espagne","Allemagne"];
+/* Maillots des sélections : ajoutez-les ici, un par ligne. Les filtres (année, compétition, modèle) se créent tout seuls.
+   Exemple : {pays:"France",annee:"2026",competition:"Coupe du monde",kit:"home",prix:89,a:"#1B3FA8",b:"#FFFFFF"}
+   kit : "home", "away" ou "third" — a / b : couleurs du maillot — competition est facultatif. */
+const NAT=[];
+
+const S={cat:"clubs",league:"Premier League",season:SEASONS[0],kit:"home",country:COUNTRIES[0],n_annee:"",n_competition:"",n_kit:""};
+const $=id=>document.getElementById(id);
+let uid=0;
+function shirt(a,b,p,label){
+  const id="c"+(uid++),body="M70 14L30 30L8 84L40 98L52 78V206H148V78L160 98L192 84L170 30L130 14C122 30 78 30 70 14Z";
+  let pat="";
+  if(p===1)for(let i=0;i<10;i++)pat+=`<rect x="${i*20+4}" y="0" width="9" height="220" fill="${b}" opacity=".4"/>`;
+  if(p===2)for(let i=0;i<5;i++)pat+=`<rect x="0" y="${44+i*34}" width="200" height="13" fill="${b}" opacity=".45"/>`;
+  if(p===3)pat=`<rect x="-30" y="96" width="260" height="30" transform="rotate(32 100 110)" fill="${b}" opacity=".9"/>`;
+  return `<svg viewBox="0 0 200 220" role="img" aria-label="${label}"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="${a}"/><g clip-path="url(#${id})">${pat}</g><path d="${body}" fill="none" stroke="rgba(20,38,61,.3)" stroke-width="1.5"/><path d="M70 14C78 30 122 30 130 14L124 11C114 22 86 22 76 11Z" fill="${b}"/></svg>`;
+}
+const card=o=>`<article class="card" data-msg="${o.msg}"><div class="ph">${o.svg}</div><div class="cb"><h3>${o.name}</h3><p class="meta">${o.meta}</p><div class="price">${o.price} ${CONFIG.currency}</div><p class="sz">Tailles : ${CONFIG.sizes.join(", ")}</p><div class="buy"><select aria-label="Taille pour ${o.name}">${CONFIG.sizes.map(z=>`<option>${z}</option>`).join("")}</select><button class="btn" data-order>Commander</button></div></div></article>`;
+const pat=s=>[3,0,1][SEASONS.indexOf(s)]??0;
+function clubCard([n,a,b],s,k){
+  const [x,y]=k==="home"?[a,b]:[b,a],kn=KITS[k].toLowerCase();
+  return card({name:n,meta:`Maillot ${kn} · ${s}`,price:CONFIG.prices[k],svg:shirt(x,y,pat(s),`Maillot ${kn} ${n} ${s}`),msg:`maillot ${kn} ${n} ${s}`});
+}
+function natCard(p){
+  const kn=KITS[p.kit].toLowerCase(),per=p.annee+(p.competition?" · "+p.competition:"");
+  return card({name:p.pays,meta:`Maillot ${kn} · ${per}`,price:p.prix,svg:shirt(p.a,p.b,0,`Maillot ${kn} ${p.pays} ${p.annee}`),msg:`maillot ${kn} ${p.pays} ${p.annee}`});
+}
+function chips(items,key,all,cls){
+  return (all?[["",all]]:[]).concat(items).map(([v,t])=>`<button class="${cls||"chip"}" data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join("");
+}
+const row=(l,h)=>`<div class="frow"><span>${l}</span><div class="row">${h}</div></div>`;
+function render(){
+  $("tabs").innerHTML=chips([["clubs","Clubs européens"],["nat","Sélections nationales"]],"cat",0,"tab");
+  let f,g;
+  if(S.cat==="clubs"){
+    $("bsub").textContent="Choisissez un championnat, une saison, puis un modèle.";
+    f=row("Championnat",chips(Object.keys(CLUBS).map(l=>[l,l]),"league"))+row("Saison",chips(SEASONS.map(s=>[s,s]),"season"))+row("Modèle",chips([["home",KITS.home],["away",KITS.away]],"kit"));
+    g=CLUBS[S.league].map(c=>clubCard(c,S.season,S.kit)).join("");
+  }else{
+    $("bsub").textContent="Choisissez un pays, puis affinez par année, compétition ou modèle.";
+    const ps=NAT.filter(p=>p.pays===S.country);
+    f=row("Pays",chips(COUNTRIES.map(c=>[c,c]),"country"));
+    [["annee","Année"],["competition","Compétition"],["kit","Modèle"]].forEach(([k,l])=>{
+      const vs=[...new Set(ps.map(p=>p[k]).filter(Boolean))];
+      if(vs.length>1||(vs.length&&S["n_"+k]))f+=row(l,chips(vs.map(v=>[v,k==="kit"?KITS[v]:v]),"n_"+k,"Tous"));
+    });
+    const list=ps.filter(p=>["annee","competition","kit"].every(k=>!S["n_"+k]||p[k]===S["n_"+k]));
+    g=list.length?list.map(natCard).join(""):`<div class="empty"><p>${ps.length?"Aucun maillot ne correspond à ces filtres.":`Aucun maillot n'est encore enregistré pour ${S.country}.`}</p><a class="btn" data-wa href="${wa("Bonjour, avez-vous des maillots de "+S.country+" ?")}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div>`;
+  }
+  $("filters").innerHTML=f;$("grid").innerHTML=g;
+}
+function wa(m){return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m||"Bonjour, je souhaite des informations sur vos maillots.")}`}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-k]");
+  if(c){const k=c.dataset.k;S[k]=c.dataset.v;if(k==="country")S.n_annee=S.n_competition=S.n_kit="";render();return}
+  const g=e.target.closest("[data-go]");
+  if(g){const [v,l]=g.dataset.go.split("|");S.cat=v;if(l)S.league=l;render();return}
+  const o=e.target.closest("[data-order]");
+  if(o){const d=o.closest(".card");window.open(wa(`Bonjour, je souhaite commander le ${d.dataset.msg}, taille ${d.querySelector("select").value}.`),"_blank","noopener")}
+});
+document.querySelectorAll("a[data-wa]:not([href^='https'])").forEach(a=>a.href=wa());
+document.title=CONFIG.name+" – Clubs européens et sélections nationales";
+$("brand").textContent=$("fbrand").textContent=CONFIG.name;
+$("tiles").innerHTML=Object.keys(CLUBS).map(l=>`<a class="tile" href="#boutique" data-go="clubs|${l}"><h3>${l}</h3><span>${CLUBS[l].length} clubs</span></a>`).join("")+`<a class="tile nat" href="#boutique" data-go="nat"><h3>Sélections nationales</h3><span>${COUNTRIES.length} pays</span></a>`;
+$("news").innerHTML=Object.values(CLUBS).map(a=>clubCard(a[0],SEASONS[0],"home")).join("");
+$("hours").innerHTML=CONFIG.hours.map(([d,h])=>`<dt>${d}</dt><dd>${h}</dd>`).join("");
+$("address").textContent=CONFIG.address;
+$("foot").textContent=`© ${new Date().getFullYear()} ${CONFIG.name}`;
+$("heroShirt").innerHTML=shirt("#FFFFFF","#14263D",3,"Maillot");
+render();
+</script>
+</body>
+</html>
