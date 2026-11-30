@@ -1,0 +1,18 @@
+MOKILI STORE — VERSION NOIR & VIOLET
+
+Le site garde sa structure multi-fichiers et ses fonctions : catégories, recherche, filtres, tri, panier, quantités, total, formulaire de commande et WhatsApp.
+
+AVANT LA MISE EN LIGNE :
+1. Ouvrir app.js et remplacer CONFIG.whatsapp par le vrai numéro WhatsApp, au format international sans + ni espaces (ex. 243XXXXXXXXX).
+2. Vérifier les prix dans le tableau PRODUCTS (les valeurs 25 USD et 30 USD sont provisoires, à confirmer avec le propriétaire).
+3. Confirmer la devise et l'adresse dans CONFIG.
+4. Ajouter les vraies photos des maillots dans images/ et vérifier les chemins image: de chaque produit dans app.js. Les photos des maillots n'étaient pas incluses dans les fichiers reçus : en attendant, le site affiche une illustration de secours.
+5. Compléter les champs entre crochets dans cgu.html et confidentialite.html (identité du responsable, retours/échanges, juridiction, coordonnées). Ne pas publier les textes légaux incomplets.
+6. Quand le vrai domaine sera connu, ajouter les métadonnées canonical/partage social et un sitemap correspondant à ce domaine.
+
+DÉPLOIEMENT NETLIFY :
+- Le dossier à publier est le dossier mokili-store lui-même.
+- Pas de commande de build : site statique HTML/CSS/JS.
+- Les règles de sécurité/cache sont dans _headers. Le fichier .htaccess Apache a été retiré car Netlify ne l'utilise pas.
+
+IMPORTANT : aucun numéro WhatsApp, tarif, adresse, nom de responsable ou photo réelle n'a été inventé.

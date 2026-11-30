@@ -1,0 +1,14 @@
+# Netlify : en-têtes de sécurité appliqués UNIQUEMENT à l'espace admin (le site public n'est pas touché).
+/admin.html
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/admin.js
+  Cache-Control: no-cache
+/admin.css
+  Cache-Control: no-cache
+/supabase-config.js
+  Cache-Control: no-cache
