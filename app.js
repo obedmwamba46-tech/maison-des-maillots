@@ -42,7 +42,7 @@ const $=id=>document.getElementById(id);
 const money=n=>CONFIG.currency+Number(n).toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean=(s,max)=>String(s).replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,max);
-const waReady=()=>/^\d{8,15}$/.test(CONFIG.whatsapp)&&CONFIG.whatsapp!=="243979442948";
+const waReady=()=>/^\d{8,15}$/.test(CONFIG.whatsapp);
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
 
