@@ -80,7 +80,7 @@ $("requestReset").addEventListener("click", async () => {
     redirectTo: window.location.origin + "/admin.html"
   });
   btn.disabled = false;
-  say(msg, error ? "Impossible d’envoyer le lien. Vérifiez l’adresse et réessayez." :
+  say(msg, error ? "Erreur Supabase : " + error.message :
     "Si cette adresse est enregistrée, un lien de création de mot de passe vient d’être envoyé.", !error);
 });
 
