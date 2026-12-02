@@ -11,7 +11,7 @@ let sb = null, items = [], editing = null, previewUrl = null, idleTimer = null, 
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const say = (el, text, ok) => { el.textContent = text; el.classList.toggle("ok", !!ok); };
-const view = v => { for (const id of ["setup", "loginView", "appView"]) $(id).hidden = id !== v; $("logout").hidden = v !== "appView"; };
+const view = v => { for (const id of ["setup", "loginView", "appView", "passwordView"]) $(id).hidden = id !== v; $("logout").hidden = v !== "appView"; };
 const CATS = { club: "Club", national: "Sélection", special: "Spécial" };
 
 function keyIsSecret(k) {
