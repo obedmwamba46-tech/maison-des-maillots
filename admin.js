@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
 const cfg = window.SUPABASE || {};
 const BUCKET = "product-photos";
 const IDLE_MS = 30 * 60 * 1000;
-let sb = null, items = [], editing = null, previewUrl = null, idleTimer = null, fails = 0, lockUntil = 0, busy = false;
+let sb = null, items = [], editing = null, previewUrl = null, idleTimer = null, fails = 0, lockUntil = 0, busy = false, recovering = false;
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const say = (el, text, ok) => { el.textContent = text; el.classList.toggle("ok", !!ok); };
@@ -33,10 +33,14 @@ function setupProblem() {
 async function init() {
   const problem = setupProblem();
   if (problem) { say($("setupMsg"), problem); view("setup"); return; }
-  sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
-  sb.auth.onAuthStateChange(ev => { if (ev === "SIGNED_OUT") { items = []; view("loginView"); } });
+  sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  sb.auth.onAuthStateChange(ev => {
+    if (ev === "PASSWORD_RECOVERY") { recovering = true; view("passwordView"); }
+    if (ev === "SIGNED_OUT") { items = []; view("loginView"); }
+  });
   const { data } = await sb.auth.getSession();
-  data && data.session ? enter(data.session) : view("loginView");
+  if (recovering) view("passwordView");
+  else data && data.session ? enter(data.session) : view("loginView");
 }
 
 // Seuls les comptes présents dans la table "admins" entrent (et Supabase le re-vérifie à chaque requête).
@@ -62,6 +66,43 @@ $("loginForm").addEventListener("submit", async e => {
   fails = 0; $("pwd").value = ""; enter(data.session);
 });
 $("logout").addEventListener("click", () => sb.auth.signOut());
+
+$("requestReset").addEventListener("click", async () => {
+  const email = $("email").value.trim(), msg = $("loginMsg");
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    say(msg, "Entrez d’abord votre adresse e-mail.");
+    return;
+  }
+  const btn = $("requestReset");
+  btn.disabled = true;
+  say(msg, "Envoi du lien en cours…", true);
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + "/admin.html"
+  });
+  btn.disabled = false;
+  say(msg, error ? "Impossible d’envoyer le lien. Vérifiez l’adresse et réessayez." :
+    "Si cette adresse est enregistrée, un lien de création de mot de passe vient d’être envoyé.", !error);
+});
+
+$("passwordForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("passwordMsg"), password = $("newPwd").value, confirm = $("confirmPwd").value;
+  say(msg, "");
+  if (password.length < 8) { say(msg, "Le mot de passe doit contenir au moins 8 caractères."); return; }
+  if (password !== confirm) { say(msg, "Les deux mots de passe ne correspondent pas."); return; }
+  const btn = $("passwordBtn");
+  btn.disabled = true;
+  const { error } = await sb.auth.updateUser({ password });
+  btn.disabled = false;
+  if (error) { say(msg, "Impossible d’enregistrer le mot de passe. Le lien a peut-être expiré."); return; }
+  $("newPwd").value = "";
+  $("confirmPwd").value = "";
+  recovering = false;
+  say(msg, "Mot de passe enregistré. Connexion à l’espace administrateur…", true);
+  const { data } = await sb.auth.getSession();
+  if (data && data.session) enter(data.session);
+  else view("loginView");
+});
 
 function armIdle() {
   const reset = () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => sb.auth.signOut(), IDLE_MS); };

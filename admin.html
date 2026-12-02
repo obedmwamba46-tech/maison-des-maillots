@@ -31,6 +31,19 @@
       <input class="field" id="pwd" type="password" autocomplete="current-password" required>
       <p class="msg" id="loginMsg" role="alert"></p>
       <button class="btn block" id="loginBtn" type="submit">Se connecter</button>
+      <button class="btn outline block" id="requestReset" type="button">Définir / réinitialiser mon mot de passe</button>
+    </form>
+  </section>
+
+  <section id="passwordView" class="card narrow" hidden>
+    <h1>Créer mon mot de passe</h1>
+    <form id="passwordForm" novalidate>
+      <label for="newPwd">Nouveau mot de passe</label>
+      <input class="field" id="newPwd" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="confirmPwd">Confirmer le mot de passe</label>
+      <input class="field" id="confirmPwd" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="msg" id="passwordMsg" role="alert"></p>
+      <button class="btn block" id="passwordBtn" type="submit">Enregistrer mon mot de passe</button>
     </form>
   </section>
 
